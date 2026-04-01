@@ -6,6 +6,7 @@ from typing import Any
 from fastapi import FastAPI, HTTPException
 
 # from . import __version__
+from . import __version__
 from .logging_utils import configure_logging, get_logger
 from .models import Envelope, HealthResponse
 from .services.matching import run_matching_if_needed
@@ -66,4 +67,4 @@ async def process_endpoint(envelope: Envelope) -> Envelope:
 if __name__ == "__main__":
     import uvicorn
 
-    uvicorn.run(app, host="0.0.0.0", port=8100)
+    uvicorn.run(app, host="0.0.0.0", port=8000)

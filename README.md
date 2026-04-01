@@ -9,6 +9,11 @@ through a document intelligence pipeline. Basically: extract → validate → ma
 
 ```
 pntdeed/
+├── Designnotes.md          # Design notes and documentation
+├── README.md               # This file
+├── pyproject.toml          # Project configuration
+├── requirements.txt        # Python dependencies
+├── run.py                  # Convenience script to run the app
 ├── app/
 │   ├── __init__.py          # package + __version__
 │   ├── main.py              # FastAPI app + endpoints
@@ -16,14 +21,15 @@ pntdeed/
 │   ├── catalog.py           # In-memory HS-code commodity catalog
 │   ├── logging_utils.py     # Structured logging with envelope_id
 │   └── services/
+│       ├── __init__.py
 │       ├── validation.py    # Business validation rules
 │       ├── matching.py      # Jaccard keyword matching against catalog
-│       └── pipeline.py      # validate → match pipeline
+│       ├── pipeline.py      # validate → match pipeline
+│       └── llm_client.py    # LLM client for matching
 ├── tests/
+│   ├── __init__.py
 │   └── test_endpoints.py
-├── run.py
-├── pyproject.toml
-└── requirements.txt
+└── __pycache__/            # Python cache (ignored)
 ```
 
 ---
